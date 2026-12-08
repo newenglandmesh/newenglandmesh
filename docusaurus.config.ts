@@ -168,6 +168,10 @@ const config: Config = {
           title: 'Project',
           items: [
             {
+              label: 'MeshCore history',
+              to: '/meshcore-history',
+            },
+            {
               label: 'MeshCore',
               href: 'https://meshcore.io/',
             },

@@ -67,6 +67,7 @@ function LinkCard({
 
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
+  const historyPosterUrl = useBaseUrl('/media/meshcore-history/opening-2026.png');
   return (
     <Layout
       title={siteConfig.title}
@@ -107,6 +108,26 @@ export default function Home(): ReactNode {
                 </p>
               </div>
             </div>
+            <article className={styles.historyFeature} aria-labelledby="history-feature-title">
+              <img
+                src={historyPosterUrl}
+                alt="The New England MeshCore observation map at the start of the timelapse"
+                width={1920}
+                height={1080}
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <Heading as="h2" id="history-feature-title">A Network Takes Shape</Heading>
+                <p>
+                  Watch the MeshCore repeater observations recorded across New England
+                  from March through December 2026.
+                </p>
+                <Link className="button button--primary" to="/meshcore-history">
+                  Watch the timelapse
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
         <section className={styles.section}>
