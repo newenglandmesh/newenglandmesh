@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "newenglandmesh-prod",
+  "main": "worker/media.mjs",
   "workers_dev": false,
   "preview_urls": false,
   "compatibility_date": "2026-06-13",
@@ -8,7 +9,11 @@
     "enabled": true
   },
   "assets": {
-    "directory": "build"
+    "directory": "build",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/media/meshcore-history/new-england-mesh-2026.mp4"
+    ]
   },
   "compatibility_flags": [
     "nodejs_compat"
