@@ -96,6 +96,15 @@
       "file": "northbridge.geojson"
     },
     {
+      "id": "mrv",
+      "name": "Merrimack River Valley",
+      "short_name": "MRV",
+      "region_type": "Regional",
+      "coordination_status": "proposed",
+      "coordination_label": "Proposed Region",
+      "file": "mrv.geojson"
+    },
+    {
       "id": "pv",
       "name": "Pioneer Valley",
       "short_name": "PV",

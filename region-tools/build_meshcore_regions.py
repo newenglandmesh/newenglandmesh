@@ -30,7 +30,7 @@ OFFICIAL_NEW_ENGLAND_REGION_IDS = {"me", "nh", "vt", "ma", "bos", "bur", "fbg", 
 POLITICAL_BOUNDARY_REGION_IDS = {"east", "northeast", "adk"}
 # Keep this collection even when there are no current proposals. Adding an ID
 # here restores its generated proposed-region metadata automatically.
-PROPOSED_REGION_IDS = {"erie"}
+PROPOSED_REGION_IDS = {"erie", "mrv"}
 COORDINATED_EXTERNAL_REGION_IDS = {"hud", "nyc", "li", "alb", "mv", "hv"}
 
 
@@ -195,6 +195,36 @@ REGIONS = [
             "MA": ["Northbridge"],
         },
         "notes": "Covers the Town of Northbridge; overlaps BOS and the statewide MA region.",
+    },
+    {
+        "id": "mrv",
+        "name": "Merrimack River Valley",
+        "short_name": "MRV",
+        "kind": "regional",
+        "region_type": "Regional",
+        "basis": "Merrimack Valley towns in Massachusetts and New Hampshire as described by Wikipedia, represented by U.S. Census county subdivision boundaries",
+        "towns": {
+            "MA": [
+                "Amesbury", "Andover", "Billerica", "Boxford", "Chelmsford",
+                "Dracut", "Dunstable", "Georgetown", "Groveland", "Haverhill",
+                "Lawrence", "Lowell", "Merrimac", "Methuen", "Newbury",
+                "Newburyport", "North Andover", "Rowley", "Salisbury",
+                "Tewksbury", "Tyngsborough", "West Newbury", "Westford",
+                "Wilmington",
+            ],
+            "NH": [
+                "Allenstown", "Amherst", "Atkinson", "Auburn", "Bedford",
+                "Boscawen", "Bow", "Brookline", "Candia", "Canterbury",
+                "Chester", "Chichester", "Concord", "Deerfield", "Derry",
+                "Dunbarton", "Epsom", "Goffstown", "Hampstead", "Henniker",
+                "Hollis", "Hooksett", "Hopkinton", "Hudson", "Litchfield",
+                "Londonderry", "Loudon", "Manchester", "Merrimack", "Milford",
+                "Mont Vernon", "Nashua", "New Boston", "Northwood",
+                "Nottingham", "Pelham", "Pembroke", "Raymond", "Salem",
+                "Sandown", "Weare", "Webster", "Windham",
+            ],
+        },
+        "notes": "Bi-state Merrimack River Valley per Wikipedia; overlaps BOS and the statewide MA and NH regions.",
     },
     {
         "id": "pv",
