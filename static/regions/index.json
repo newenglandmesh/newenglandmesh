@@ -221,6 +221,15 @@
       "coordination_status": "coordinated_external",
       "coordination_label": "Coordinated External Region",
       "file": "mv.geojson"
+    },
+    {
+      "id": "ct-ffc",
+      "name": "Fairfield County, CT",
+      "short_name": "CT-FFC",
+      "region_type": "Regional",
+      "coordination_status": "proposed",
+      "coordination_label": "Proposed Region",
+      "file": "ct-ffc.geojson"
     }
   ]
 }

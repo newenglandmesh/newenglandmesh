@@ -30,7 +30,7 @@ OFFICIAL_NEW_ENGLAND_REGION_IDS = {"me", "nh", "vt", "ma", "bos", "bur", "fbg", 
 POLITICAL_BOUNDARY_REGION_IDS = {"east", "northeast", "adk"}
 # Keep this collection even when there are no current proposals. Adding an ID
 # here restores its generated proposed-region metadata automatically.
-PROPOSED_REGION_IDS = {"erie"}
+PROPOSED_REGION_IDS = {"erie", "ct-ffc"}
 COORDINATED_EXTERNAL_REGION_IDS = {"hud", "nyc", "li", "alb", "mv", "hv"}
 
 
@@ -377,6 +377,16 @@ REGIONS = [
         "exclude_adirondack_park": True,
         "notes": "Mohawk Valley adjacent region, excluding Adirondack Park.",
     },
+    {
+        "id": "ct-ffc",
+        "name": "Fairfield County, CT",
+        "short_name": "CT-FFC",
+        "kind": "regional",
+        "basis": "Fairfield County boundary from before Connecticut adopted Census planning regions",
+        "boundary_file": "fairfield_county_2021.geojson",
+        "source": "U.S. Census Bureau 2021 cartographic county boundary file (1:500,000; GEOID 09001)",
+        "notes": "Covers Fairfield County in southwestern Connecticut and overlaps the statewide CT region.",
+    },
 ]
 
 
@@ -429,6 +439,10 @@ def select_region_geometry(
     if definition.get("adirondack_park"):
         selected.append(adirondack_exclusion[["geometry"]])
 
+    if "boundary_file" in definition:
+        boundary = gpd.read_file(SOURCES / definition["boundary_file"]).to_crs(4326)
+        selected.append(boundary[["geometry"]])
+
     if "states" in definition:
         selected.append(states[states["STUSPS"].isin(definition["states"])][["geometry"]])
 
@@ -479,7 +493,7 @@ def select_region_geometry(
             selected.append(state_towns[state_towns["NAME"].isin(town_names)][["geometry"]])
 
     if not selected:
-        raise ValueError(f"{definition['id']} has no state, county, or town selector")
+        raise ValueError(f"{definition['id']} has no boundary selector")
 
     rows = pd.concat(selected, ignore_index=True)
     if rows.empty:
@@ -535,7 +549,7 @@ def select_region_geometry(
     dissolved["boundary_basis"] = definition["basis"]
     dissolved["notes"] = definition["notes"]
     dissolved["draft"] = False
-    dissolved["source"] = "U.S. Census Bureau 2024 cartographic boundary files"
+    dissolved["source"] = definition.get("source", "U.S. Census Bureau 2024 cartographic boundary files")
     return dissolved[
         [
             "id",
