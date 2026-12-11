@@ -14,7 +14,8 @@ written directly to `static/regions/`; they are not duplicated here.
   in map popups; the builder writes the coordinator strings to region GeoJSON
   properties and carries radio notes into the generated index.
 - `census_*.geojson` are local Census-derived inputs used by the builder.
-- `sources/` contains source geometry that is not provided by Census inputs.
+- `sources/` contains supplemental geometry, including Fairfield County (GEOID
+  `09001`) from the [2021 Census county file at 1:500,000](https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip).
 - `requirements.txt` lists the Python dependencies.
 - `DEPLOY.md` describes the website data layout and refresh workflow.
 
@@ -23,6 +24,8 @@ Region definitions are maintained in the `REGIONS` list in
 website data. A definition selects geometry by whole `states`, by `counties`,
 or by `towns` (Census county subdivisions); town-level selection is available
 for states listed in `TOWN_STATES` in `build_census_boundaries.py`.
+A definition can also select a supplemental GeoJSON with `boundary_file`
+relative to `sources/` and specify its provenance with `source`.
 
 ## Generated Schema
 

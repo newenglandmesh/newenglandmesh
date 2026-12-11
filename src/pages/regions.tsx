@@ -4,7 +4,7 @@ import Heading from '@theme/Heading';
 
 import styles from './regions.module.css';
 
-const proposedRegionCodes = ['erie'];
+const proposedRegionCodes = ['erie', 'ct-ffc'];
 
 export default function Regions(): ReactNode {
   return (
