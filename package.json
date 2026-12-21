@@ -34,9 +34,9 @@
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "@types/react": "^19.3.3",
-    "typescript": "~7.0.2",
-    "wrangler": "4.168.0"
+    "@types/react": "^19.3.4",
+    "typescript": "~7.1.2",
+    "wrangler": "4.176.0"
   },
   "overrides": {
     "esbuild": "0.28.2",
