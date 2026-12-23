@@ -53,7 +53,7 @@ STATE_FIPS = {
 }
 
 # States whose cities and towns are available to town-level regions.
-TOWN_STATES = {"Massachusetts"}
+TOWN_STATES = {"Massachusetts", "New Hampshire"}
 
 def download_and_extract(url: str, destination: Path) -> Path:
     response = requests.get(url, timeout=120)
